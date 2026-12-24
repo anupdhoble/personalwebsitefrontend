@@ -11,10 +11,6 @@ import "firebase/compat/storage";
 import { BeatLoader } from "react-spinners";
 import ailogo from "../assets/img/ailogo.gif";
 import "../styles/createblog.css";
-// eslint-disable-next-line
-import {About,l} from "./About";
-
-import { GoogleGenerativeAI } from "@google/generative-ai";
 
 export default function CreateBlog({ isLogin }) {
  // const yenv = require('yenv')
@@ -99,18 +95,25 @@ export default function CreateBlog({ isLogin }) {
         }
     };
     const rewriteUsingAi = async () => {
+        if (aiButtonClicked) return;
+        if (!blogContent.trim()) {
+            toast.error("Write something first, then ReWrite AI can polish it");
+            return;
+        }
         setAiButtonClicked(true);
-        
-        const s= l ;
-        const genAi = new GoogleGenerativeAI(s);
-        const model = genAi.getGenerativeModel({ model: "gemini-1.5-flash" });
-        const input = `Rewrite the following blog content for clarity and coherence in plain text add some points with proper facts. Do not use any markdown, HTML, or any other formatting. Provide the content as plain text only dont give any markdown , symbols etc for cosmetic effects:\n\n${blogContent}`;
-        await model.generateContent(input).then((output) => {
-            setBlogContent(output.response.text().replace(/[*#]/g, ""));
-        }).catch((error) => {
+        try {
+            const response = await fetch(`https://personalwebsitebackend.onrender.com/ai/rewrite`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ content: blogContent }),
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "ReWrite AI Error");
+            setBlogContent(data.text);
+        } catch (error) {
             console.error("Error in rewriting:", error);
             toast.error("ReWrite AI Error");
-        });
+        }
         setAiButtonClicked(false);
     }
 

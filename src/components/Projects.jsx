@@ -1,7 +1,5 @@
 import React from 'react'
 import '../styles/projects.css'
-// eslint-disable-next-line
-import {Blogs,m} from './Blogs';
 
 function Projects() {
     const projects = [
@@ -56,6 +54,4 @@ function Projects() {
         </div>
     )
 }
-const s= "tcUt0GTPQ7"
-export const x =s+"__"+m;
 export default Projects

@@ -13,6 +13,7 @@ import Bloglogin from './components/Bloglogin';
 import CreateBlog from './components/CreateBlog';
 import Projects from './components/Projects';
 import Music from './components/Music';
+import Photography from './components/Photography';
 import POM from './components/POM';
 import Resume from './components/Resume';
 import { ToastContainer, toast } from 'react-toastify';
@@ -75,6 +76,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/music" element={<Music />} />
+          <Route path="/photography" element={<Photography />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/blogs" element={<Blogs isLogin={isLogin} showNotification={showNotification} />} />

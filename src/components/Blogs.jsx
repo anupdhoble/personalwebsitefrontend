@@ -13,7 +13,6 @@ import geminiLogo from "../assets/img/geminiAi.png";
 
 
 
-const ax="V7wqF6pkfSdjoPEtU";
 const Blogs = ({ isLogin, showNotification }) => {
     const [blogs, setBlogs] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -241,7 +240,7 @@ const Blogs = ({ isLogin, showNotification }) => {
             <div className="announcement title-content max-width-1">
                 <img src={aiLogo} alt="ai" width="75px" style={{borderRadius : '10px'}}/>
                 <div>
-                    New !! Presenting ReWrite AI , Gemini 1.5 Flash powered writing assistance . Login and create your AI-assisted blog today! !!
+                    New !! Presenting ReWrite AI , Gemini powered writing assistance . Login and create your AI-assisted blog today! !!
                 </div>
                 <img id="geminiLogo"src={geminiLogo} alt="gemini" width="150px"/>
 
@@ -321,5 +320,4 @@ const Blogs = ({ isLogin, showNotification }) => {
         </>
     );
 };
-export const m = ax;
 export default Blogs;
