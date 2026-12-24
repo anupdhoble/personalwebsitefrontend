@@ -17,7 +17,8 @@ export default function About() {
                     <li>Anup Dhoble</li>
                     <li><a href="https://www.instagram.com/anup_dhoble/" target="_blank" rel="noreferrer">@anup_dhoble</a></li>
                     <li>anupdhoble@gmail.com</li>
-                    <li>Final Year CSE Student At Shri Ramdeobaba College OF Engineering Nagpur.</li>
+                    <li>Specialist Programmer at Infosys, Pune.</li>
+                    <li>B.Tech in Computer Science and Engineering, Shri Ramdeobaba College of Engineering and Management, Nagpur (2021 to 2025).</li>
                 </ul>
 
 

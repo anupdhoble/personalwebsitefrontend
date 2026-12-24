@@ -15,7 +15,7 @@ import youtubelogo from '../assets/img/youtube.png';
 export default function Home({ isLogin }) {
     const [text, setText] = useState('');
     const [index, setIndex] = useState(0);
-    const content = "MERN Stack developer...";
+    const content = "Full Stack Developer...";
     // const navigate = useNavigate();
     // const handleContact = () => {
     //     window.scrollTo(0, 0);
@@ -36,7 +36,7 @@ export default function Home({ isLogin }) {
         <div className="footercorrect">
             <div className="homecontainer">
                 <div className="home_left">
-                Hi👋, I'm Anup,<br/>a passionate {text} <span className="cursor">|</span><br/>and ML enthusiast from India.
+                Hi👋, I'm Anup,<br/>a passionate {text} <span className="cursor">|</span><br/>and AI/ML innovator from India,<br/>Specialist Programmer at Infosys.
                     
                 </div>
                 <div className="home_right">
